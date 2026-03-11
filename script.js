@@ -71,14 +71,14 @@ const observerOptions = {
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.style.animation = `fadeInUp 0.6s ease-out`;
+            entry.target.style.animation = `fadeInUp 0.6s ease-out forwards`;
             observer.unobserve(entry.target);
         }
     });
 }, observerOptions);
 
 // Observe all cards
-document.querySelectorAll('.custom-card, .contact-card').forEach(card => {
+document.querySelectorAll('.custom-card, .contact-card, .service-card').forEach(card => {
     observer.observe(card);
 });
 
